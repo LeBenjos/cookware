@@ -29,4 +29,13 @@ export default class DomUtils {
         if (!(element instanceof type)) throw new Error(`[DomUtils]: '${selector}' is not a ${type.name}`);
         return element;
     }
+
+    public static CreateElement<T extends Element>(html: string, type: new () => T): T {
+        const template = document.createElement("template");
+        template.innerHTML = html;
+        const element = template.content.firstElementChild;
+        if (template.content.childElementCount !== 1 || !(element instanceof type))
+            throw new Error(`[DomUtils]: the HTML must have a single ${type.name} root`);
+        return element;
+    }
 }

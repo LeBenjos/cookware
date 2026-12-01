@@ -226,7 +226,7 @@ AssetUtils.GetPath('/logo.png');  // same — leading slashes are stripped
 
 ### DomUtils
 
-DOM manipulation helpers. Both take an element **id** (no `#`).
+DOM manipulation helpers. `GetApp` and `GetLoader` take an element **id** (no `#`).
 
 ```typescript
 import { DomUtils } from '@benjos/cookware';
@@ -235,7 +235,12 @@ const app = DomUtils.GetApp();                // #app, falling back to #root, cr
 const game = DomUtils.GetApp('game');         // #game (no #root fallback for custom ids)
 const loader = DomUtils.GetLoader();          // #loader, created inside GetApp() if missing
 const custom = DomUtils.GetLoader('spinner', myElement); // custom id and parent
+
+const start = DomUtils.GetElement(app, '.start', HTMLButtonElement); // typed querySelector, throws if missing or not a button
+const card = DomUtils.CreateElement('<div class="card"><p>Hi</p></div>', HTMLDivElement); // throws unless a single div root
 ```
+
+`CreateElement` parses the HTML in a `<template>`: nothing runs or loads until you insert the element. With Vite, keep the markup in a file and import it as a string: `import cardHtml from './card.html?raw'`.
 
 ## Migrating from v1
 
